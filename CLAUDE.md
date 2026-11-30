@@ -3258,6 +3258,17 @@ order):
     on device, and whether `kPriceTtl` at 24 h is right. New: picture sharpness at
     120pt (the source is the 168px `image_url_small`).
 
+36. New launcher icon ← done (verified: `flutter analyze` clean, full `flutter
+    test` green at **909 tests**, `pytest tools/` green). **No code change, no DB
+    migration, no new dependency.** New art for both inputs, regenerated with
+    `dart run flutter_launcher_icons`. The supplied foreground was already
+    square and transparent but its subject filled **88%** of the canvas, where
+    the shipped one sat in the 66% safe zone, so a round launcher mask would have
+    clipped the magnifier handle and the card's corners. Both were run through
+    `tools/normalize_icon.py` first, as `pubspec.yaml` says to; the raw 1024px
+    art is kept as `assets/icon/past_icons/*_1024_source.png` (that folder is
+    gitignored, so it is a local archive only, like the earlier sources).
+
 ## Standing rules
 
 - No ORM. Raw SQL in DAOs only. No SQL outside `lib/data/db/`.
